@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agrivolution — Empowering Farmers</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons (Chatbot) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =========================================
+           GLOBAL VARIABLES (CSS)
+        ========================================= */
+        :root {
+            --bg: #f3f7f4;
+            --card: #ffffff;
+            --muted: #5b6b63;
+            --accent: #2E7D32;         /* Main Green */
+            --accent-2: #88C273;       /* Light Green (for positive delta) */
+            --warm: #F0C557;           /* Gold Accent (for CTA/Alert) */
+            --dark: #0f1b18;           /* Heading Text */
+            --radius: 14px;
+            --shadow: 0 6px 20px rgba(2,8,6,0.06);
+            --transition: 0.3s ease;
+        }
+
+        /* Dark mode override */
+        body.dark {
+            --bg: #07120f;
+            --card: #0d2a21;
+            --muted: #b7d3c6;
+            --accent: #88C273;
+            --accent-2: #2E7D32;
+            --warm: #f0c557; 
+            --dark: #e8f8eb;
+        }
+
+        /* =========================================
+           BASE STYLES
+        ========================================= */
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Nunito", sans-serif;
+            color: var(--dark);
+            -webkit-font-smoothing: antialiased;
+            transition: background var(--transition);
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2, h3 {
+            font-family: "Poppins", sans-serif;
+            color: var(--dark);
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-bottom: 30px;
+            font-size: 1.15em;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: background var(--transition), box-shadow var(--transition);
+        }
+
+        /* --- Buttons and Forms --- */
+        .btn, .primary, .micro {
+            padding: 12px 18px;
+            border-radius: var(--radius);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        
+        .primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+        .primary:hover { opacity: 0.9; }
+
+        .btn-primary {
+            background: var(--warm);
+            color: var(--dark);
+            border-color: var(--warm);
+        }
+        .btn-primary:hover { background: #f1d07c; border-color: #f1d07c; }
+
+        .btn-outline {
+            border-color: rgba(255,255,255,0.5);
+            color: white;
+            background: transparent;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+        input[type="text"], select, textarea {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--muted);
+            border-radius: 8px;
+            background: var(--bg); 
+            color: var(--dark);
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46,125,50,0.2);
+        }
+        
+        .delta.up { color: var(--accent-2); font-weight: 700; }
+        
+        /* =========================================
+           NAVBAR (Sticky and Responsive)
+        ========================================= */
+        .nav {
+            position: sticky; 
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 100;
+            transition: background var(--transition), border-bottom var(--transition);
+        }
+        body.dark .nav {
+            background: rgba(7,18,15,0.8);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        /* ... (rest of nav styling) ... */
+
+        .nav-inner { max-width: 1100px; margin: auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-family: "Poppins", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--accent); }
+        .nav-links { display: flex; gap: 16px; align-items: center; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 8px; }
+        .nav-links a:hover { background: rgba(46,125,50,0.1); color: var(--accent); }
+        .dropdown { position: relative; }
+        .drop-btn { background: transparent; border: none; cursor: pointer; padding: 8px 12px; font-weight: 700; color: var(--muted); }
+        .drop-menu { display: none; position: absolute; right: 0; top: 45px; list-style: none; padding: 8px 0; background: var(--card); border-radius: 10px; box-shadow: var(--shadow); min-width: 150px; transition: var(--transition); }
+        .dropdown.open .drop-menu { display: block; }
+        .drop-menu li { padding: 8px 14px; cursor: pointer; font-weight: 600; }
+        .drop-menu li:hover { background: rgba(46,125,50,0.1); }
+        .right { display: flex; gap: 12px; align-items: center; }
+        .icon-btn { background: transparent; border: none; cursor: pointer; font-size: 20px; color: var(--dark); }
+        .hamburger { display: none; border: none; background: transparent; font-size: 24px; cursor: pointer; color: var(--dark); }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+        /* ... (rest of hero styling) ... */
+        .hero { position: relative; min-height: 90vh; padding-top: 80px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80'); background-size: cover; background-position: center; filter: brightness(0.65); transform: scale(1.05); z-index: 1; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)); z-index: 2; }
+        .hero-inner { position: relative; display: flex; justify-content: space-between; gap: 40px; padding: 30px 0; max-width: 1100px; width: 100%; z-index: 3; }
+
+        .hero-left { width: 55%; color: white; }
+        .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 6px 14px; font-size: 14px; border-radius: 20px; margin-bottom: 12px; font-weight: 700; }
+        .hero-title { font-family: "Poppins", sans-serif; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1; margin-bottom: 10px; }
+        .hero-title #typeLine { display: block; min-height: 40px; }
+        .hero-title .accent { color: var(--warm); display: block; margin-top: 8px; }
+        .hero-sub { font-size: 18px; max-width: 600px; margin-bottom: 24px; color: #eee; }
+        .hero-ctas { display: flex; gap: 14px; margin-bottom: 20px; }
+        .small-link { color: #eee; font-weight: 700; text-decoration: underline; font-size: 14px; }
+
+        .hero-right { width: 40%; display: flex; justify-content: center; }
+        .phone-mock { width: 210px; border-radius: 24px; overflow: hidden; background: #0b372f; padding: 10px; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .phone-top { text-align: center; font-weight: 700; }
+        .phone-screen { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px; margin-top: 10px; }
+        .market-row { background: rgba(255,255,255,0.07); padding: 8px; font-weight: 700; border-radius: 10px; }
+        .actions { display: flex; justify-content: space-around; gap: 10px; margin-top: 10px; }
+        button.micro { background: var(--accent); color: white; padding: 8px 10px; border-radius: 8px; font-weight: 600; flex-grow: 1; border: none; }
+        button.micro:nth-child(2) { background: var(--warm); color: var(--dark); }
+
+        .scroll-down { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; font-size: 24px; text-decoration: none; animation: bounce 1.5s infinite; z-index: 3; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);} 40% {transform: translateY(-10px) translateX(-50%);} 60% {transform: translateY(-5px) translateX(-50%);} }
+
+        /* =========================================
+           SECTIONS & GRIDS
+        ========================================= */
+        .section { padding: 70px 0; }
+        .section.light { background: var(--bg); }
+        .section.alt { background: var(--card); }
+
+        .two-cols, .grid-2, .grid-3, .grid-4 { display: grid; gap: 25px; }
+        .two-cols { grid-template-columns: 1fr 1fr; }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* App Grid */
+        .app-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: center; }
+        .app-left ul { list-style: none; padding-left: 0; }
+        .app-left li { padding: 10px 0; color: var(--muted); font-weight: 600; position: relative; padding-left: 25px;}
+        .app-left li::before { content: "✓"; color: var(--accent); position: absolute; left: 0; font-weight: 700;}
+
+        /* Large Phone Mock */
+        .phone-large { width: 280px; margin: 0 auto; border-radius: 30px; overflow: hidden; background: #0b372f; padding: 12px; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .phone-large .p-top { text-align: center; font-weight: 700; }
+        .phone-large .p-screen { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; margin-top: 15px; min-height: 400px; display: flex; flex-direction: column; justify-content: space-between; }
+        .phone-large .p-item { background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; margin-bottom: 10px; font-weight: 600; }
+        .phone-large .p-actions { display: flex; gap: 10px; }
+        /* ... (rest of section styling) ... */
+
+        /* =========================================
+           MODAL
+        ========================================= */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 200; padding: 20px; }
+        .modal-panel { background: var(--card); padding: 30px; border-radius: var(--radius); width: 400px; max-width: 90%; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .modal-panel label { font-weight: 600; color: var(--dark); display: block; margin-bottom: 5px; margin-top: 10px; }
+        .modal-close { position: absolute; right: 14px; top: 10px; font-size: 20px; border: none; background: none; cursor: pointer; color: var(--muted); }
+        
+        /* =========================================
+           ARNAK AI CHATBOT STYLES (NEW)
+        ========================================= */
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 150;
+            transition: transform 0.3s ease;
+        }
+        #chatbot-toggle:hover {
+            transform: scale(1.05) translateY(-2px);
+            background: var(--accent-2);
+        }
+
+        #chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 140;
+        }
+        #chatbot-window.open { display: flex; }
+
+        .chat-header {
+            background: var(--accent);
+            color: white;
+            padding: 15px;
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header h4 { margin: 0; font-size: 16px; }
+        .chat-header button { background: none; border: none; color: white; cursor: pointer; font-size: 18px; opacity: 0.8; }
+        
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: var(--bg);
+            scrollbar-width: none; /* Firefox */
+        }
+        .chat-messages::-webkit-scrollbar { width: 0; } /* Chrome, Safari */
+
+        .message-bubble {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .user-message { justify-content: flex-end; }
+        .ai-message { justify-content: flex-start; }
+
+        .message-content {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            line-height: 1.4;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+        }
+
+        .user-message .message-content {
+            background: var(--warm);
+            color: var(--dark);
+            border-bottom-right-radius: 4px;
+        }
+
+        .ai-message .message-content {
+            background: var(--card);
+            color: var(--dark);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-bottom-left-radius: 4px;
+            font-size: 0.95em;
+        }
+        .ai-message .message-content a { color: var(--accent); text-decoration: underline; }
+
+        .message-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent-2);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-right: 10px;
+        }
+        .user-message .message-avatar { 
+            background: var(--muted); 
+            margin-right: 0; 
+            margin-left: 10px;
+        }
+
+        .loading-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--muted);
+            animation: bounce-dot 1s infinite;
+            margin: 0 2px;
+        }
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce-dot {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+        }
+
+        /* Input area */
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background: var(--card);
+        }
+        #chat-input-field {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid var(--muted);
+            border-radius: 8px;
+            margin-right: 10px;
+            font-size: 14px;
+            background: var(--bg);
+            color: var(--dark);
+        }
+        #chat-send-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 15px;
+            cursor: pointer;
+        }
+        
+        /* Dark mode chat adjustments */
+        body.dark #chatbot-window {
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+        body.dark .ai-message .message-content {
+            background: var(--card);
+            border-color: rgba(255,255,255,0.1);
+        }
+        body.dark #chat-input-field {
+            background: var(--bg);
+        }
+        body.dark .user-message .message-content {
+            background: var(--warm);
+        }
+        
+        /* Citations Styling */
+        .citation {
+            display: block;
+            margin-top: 8px;
+            font-size: 10px;
+            color: var(--muted);
+            opacity: 0.8;
+            padding-top: 5px;
+            border-top: 1px dotted rgba(0,0,0,0.1);
+        }
+        .citation a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =========================================
+           RESPONSIVENESS (Mobile First)
+        ========================================= */
+        @media(max-width: 900px) {
+            /* General Layout Overrides */
+            .grid-4, .grid-3, .grid-2, .two-cols, .app-grid { grid-template-columns: 1fr; }
+            .hero-inner { flex-direction: column; text-align: center; padding: 30px 20px; }
+            .hero-right { order: -1; margin-bottom: 30px; } 
+            .hero-ctas { justify-content: center; }
+            /* ... (rest of mobile layout styling) ... */
+            
+            /* Mobile Nav Specifics */
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: var(--card); padding: 10px 0; box-shadow: var(--shadow); border-radius: 0 0 var(--radius) var(--radius); z-index: 90; }
+            .nav-links.open { display: flex; } 
+            .nav-links a { width: auto; padding: 10px 20px; text-align: left; }
+            .nav-links .dropdown { width: 100%; border-top: 1px solid var(--bg); margin-top: 5px; padding-top: 5px;}
+            .drop-btn { width: 100%; text-align: left; }
+            .drop-menu { position: static; box-shadow: none; border-radius: 0; background: transparent; padding: 0; min-width: auto; }
+            .drop-menu li:hover { background: var(--bg); }
+            .drop-menu li { padding: 8px 30px; }
+            .hamburger { display: block; }
+            
+            /* CHATBOT MOBILE OVERRIDES (FULL SCREEN) */
+            #chatbot-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            #chatbot-window {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+                margin: 0;
+                box-shadow: none;
+                z-index: 250; /* Above all */
+            }
+            .chat-header h4 { font-size: 18px; }
+            .chat-messages { padding: 10px; }
+        }
+        
+        /* =========================================
+           ANIMATIONS
+        ========================================= */
+        .reveal {
+          opacity: 0;
+          transform: translateY(20px);
+          transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <div class="left">
+                <div class="logo" data-key="logo_text"></div>
+            </div>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" data-key="nav_home"></a>
+                <a href="#about" data-key="nav_about"></a>
+                <a href="#problems" data-key="nav_problems"></a>
+                <a href="#features" data-key="nav_features"></a>
+                <a href="#app" data-key="nav_app"></a>
+                <a href="#impact" data-key="nav_impact"></a>
+                <a href="#join" data-key="nav_join"></a>
+
+                <div class="dropdown" id="langDropdown">
+                    <button class="drop-btn" id="langBtn" data-key="nav_lang"></button>
+                    <ul class="drop-menu" id="langMenu">
+                        <li tabindex="0" data-lang="en">English</li>
+                        <li tabindex="0" data-lang="hi">हिन्दी</li>
+                        <li tabindex="0" data-lang="od">ଓଡ଼ିଆ</li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="right">
+                <button class="icon-btn" id="darkToggle">🌙</button>
+                <button class="primary" id="loginBtn" data-key="nav_login"></button>
+                <button class="hamburger" id="hamburger">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="wrap hero-inner">
+            <div class="hero-left">
+                <div class="badge" data-key="hero_badge"></div>
+
+                <h1 class="hero-title">
+                    <span id="typeLine" data-key="hero_title_main_typed"></span>
+                    <span class="accent" data-key="hero_title_accent"></span>
+                </h1>
+
+                <p class="hero-sub" data-key="hero_sub"></p>
+
+                <div class="hero-ctas">
+                    <a href="#join" class="btn btn-primary" data-key="hero_cta_farmer"></a>
+                    <a href="#features" class="btn btn-outline" data-key="hero_cta_features"></a>
+                </div>
+
+                <div class="hero-links">
+                    <a href="#app" class="small-link" data-key="hero_link_demo"></a>
+                    <a href="#" class="small-link" data-key="hero_link_pdf"></a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="phone-mock">
+                    <div class="phone-top">Agrivolution</div>
+                    <div class="phone-screen">
+                        <div class="market-row">
+                            Paddy — ₹1,820/qtl <span class="delta up">▲60</span>
+                        </div>
+                        <div class="ai-box" data-key="mock_ai_box"></div>
+                        <div class="actions">
+                            <button class="micro" data-key="mock_voice"></button>
+                            <button class="micro" data-key="mock_sell"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a class="scroll-down" href="#about">↓</a>
+    </section>
+
+    <!-- ABOUT, PROBLEMS, FEATURES, APP DEMO, IMPACT, STORIES, JOIN, FOOTER SECTIONS (Structure remains the same) -->
+    <section class="section" id="about">
+        <div class="wrap">
+            <h2 data-key="about_title" class="reveal"></h2>
+            <p class="lead reveal" data-key="about_desc"></p>
+            <div class="two-cols">
+                <div class="card reveal">
+                    <h3 data-key="about_mission"></h3>
+                    <p data-key="about_mission_desc"></p>
+                </div>
+                <div class="card reveal">
+                    <h3 data-key="about_vision"></h3>
+                    <p data-key="about_vision_desc"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section light" id="problems">
+        <div class="wrap">
+            <h2 data-key="problems_title" class="reveal"></h2>
+            <div class="grid-2">
+                <div class="card reveal">
+                    <h3 data-key="problems_farmer"></h3>
+                    <ul> <li data-key="problem_f1"></li> <li data-key="problem_f2"></li> <li data-key="problem_f3"></li> <li data-key="problem_f4"></li> </ul>
+                </div>
+                <div class="card reveal">
+                    <h3 data-key="problems_buyer"></h3>
+                    <ul> <li data-key="problem_b1"></li> <li data-key="problem_b2"></li> <li data-key="problem_b3"></li> <li data-key="problem_b4"></li> </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="wrap">
+            <h2 data-key="features_title" class="reveal"></h2>
+            <p class="lead reveal" data-key="features_sub"></p>
+            <div class="grid-4">
+                <div class="feature card"> <div class="icon">🛒</div> <h3 data-key="feature_market"></h3> <p data-key="feature_market_desc"></p> </div>
+                <div class="feature card"> <div class="icon">🤖</div> <h3 data-key="feature_ai"></h3> <p data-key="feature_ai_desc"></p> </div>
+                <div class="feature card"> <div class="icon">🎓</div> <h3 data-key="feature_learning"></h3> <p data-key="feature_learning_desc"></p> </div>
+                <div class="feature card"> <div class="icon">👥</div> <h3 data-key="feature_community"></h3> <p data-key="feature_community_desc"></p> </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt" id="app">
+        <div class="wrap">
+            <h2 data-key="app_title" class="reveal"></h2>
+            <div class="app-grid">
+                <div class="app-left reveal">
+                    <p class="lead" data-key="app_desc"></p>
+                    <ul> <li data-key="app_point1"></li> <li data-key="app_point2"></li> <li data-key="app_point3"></li> </ul>
+                </div>
+                <div class="app-right reveal">
+                    <div class="phone-large">
+                        <div class="p-top">Agrivolution</div>
+                        <div class="p-screen">
+                            <div class="p-item" data-key="app_mock_price"></div>
+                            <div class="p-item" data-key="app_mock_ai"></div>
+                            <div class="p-actions"> <button class="micro" data-key="mock_voice"></button> <button class="micro" data-key="mock_sell"></button> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="impact">
+        <div class="wrap">
+            <h2 data-key="impact_title" class="reveal"></h2>
+            <div class="grid-4">
+                <div class="metric card reveal"> <div class="big" data-key="impact_1"></div> <div class="muted" data-key="impact_1_desc"></div> </div>
+                <div class="metric card reveal"> <div class="big" data-key="impact_2"></div> <div class="muted" data-key="impact_2_desc"></div> </div>
+                <div class="metric card reveal"> <div class="big" data-key="impact_3"></div> <div class="muted" data-key="impact_3_desc"></div> </div>
+                <div class="metric card reveal"> <div class="big" data-key="impact_4"></div> <div class="muted" data-key="impact_4_desc"></div> </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section light" id="stories">
+        <div class="wrap">
+            <h2 data-key="stories_title" class="reveal"></h2>
+            <div class="grid-3">
+                <div class="story card reveal"><p data-key="story_1"></p></div>
+                <div class="story card reveal"><p data-key="story_2"></p></div>
+                <div class="story card reveal"><p data-key="story_3"></p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta" id="join">
+        <div class="wrap cta-wrap">
+            <h2 data-key="join_title" class="reveal"></h2>
+            <p class="lead reveal" data-key="join_desc"></p>
+            <div class="cta-actions">
+                <a class="btn btn-primary large reveal" data-key="join_farmer"></a>
+                <a class="btn btn-outline large reveal" data-key="join_buyer"></a>
+            </div>
+            <div class="contact reveal">
+                <strong data-key="join_contact_label"></strong>
+                <span data-key="join_contact_details"></span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="wrap small">
+            <div>© <span id="year"></span> <span data-key="footer_text"></span></div>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+        <div class="modal-panel">
+            <button class="modal-close" id="modalClose">✕</button>
+            <h3 data-key="login_title"></h3>
+            <form id="loginForm">
+                <label for="user" data-key="login_name_label"></label>
+                <input type="text" id="user" required />
+                <label for="role" data-key="login_role_label"></label>
+                <select id="role" required>
+                    <option value="farmer" data-key="login_farmer"></option>
+                    <option value="fpo" data-key="login_fpo"></option>
+                    <option value="buyer" data-key="login_buyer"></option>
+                </select>
+                <label for="msg" data-key="login_msg_label"></label>
+                <textarea id="msg"></textarea>
+                <button class="btn btn-primary" type="submit" data-key="login_submit"></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ARNAK AI CHATBOT (NEW FEATURE) -->
+    <button id="chatbot-toggle">
+        <i class="fas fa-seedling"></i>
+    </button>
+    
+    <div id="chatbot-window">
+        <div class="chat-header">
+            <h4>ARNAK AI <span style="font-size:12px; opacity:0.7;">(Agritech Expert)</span></h4>
+            <button id="chatbot-close">✕</button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <!-- Initial Welcome Message -->
+            <div class="message-bubble ai-message">
+                <div class="message-avatar">AI</div>
+                <div class="message-content">
+                    नमस्ते! I am ARNAK AI, your Agritech and Farming expert. Ask me anything about crop diseases, market prices, modern techniques, or government schemes. How can I assist your farming today?
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="chat-input-field" placeholder="Ask your farming question..." />
+            <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // =========================================
+        // JAVASCRIPT & TRANSLATIONS (Combined)
+        // =========================================
+
+        /* 1. Translations Data */
+        const translations = {
+            en: { 
+                logo_text: "AGRIVOLUTION", nav_home: "Home", nav_about: "About", nav_problems: "Problems", nav_features: "Features", nav_app: "App", nav_impact: "Impact", nav_join: "Join", nav_lang: "Language", nav_login: "Login",
+                hero_badge: "Built for farmers & the next generation", hero_title_main_typed: "Empowering every farmer", hero_title_line2: "Grow more with AI guidance", hero_title_line3: "Fair markets · Faster payouts", hero_title_accent: "with AI, markets & training.",
+                hero_sub: "Agrivolution provides marketplace access, local-language AI, learning modules and community support to help farmers grow more and earn more.",
+                hero_cta_farmer: "I'm a Farmer", hero_cta_features: "Explore Features", hero_link_demo: "See App Demo", hero_link_pdf: "Download PDF", mock_ai_box: "Ask AI anything — prices, weather, pests", mock_voice: "Voice AI", mock_sell: "Sell",
+                about_title: "What is Agrivolution?", about_desc: "Agrivolution is a farmer-first ecosystem offering direct marketplace access, voice-enabled AI, practical learning content and community support.",
+                about_mission: "Mission", about_mission_desc: "Empower farmers with transparent pricing, traceability, fast payments, and reliable guidance.", about_vision: "Vision", about_vision_desc: "Build sustainable, tech-enabled rural communities and increase farmer incomes.",
+                problems_title: "The Real Problems", problems_farmer: "For Farmers", problem_f1: "Middlemen take 30–40% of value", problem_f2: "No transparent or reliable pricing", problem_f3: "Limited farming education", problem_f4: "No trusted digital support",
+                problems_buyer: "For Buyers", problem_b1: "Inconsistent crop quality", problem_b2: "No traceability or verification", problem_b3: "Scattered sourcing channels", problem_b4: "No guaranteed supply",
+                features_title: "Core Features", features_sub: "Learn · Trade · Ask AI · Connect · Grow",
+                feature_market: "Smart Marketplace", feature_market_desc: "Direct farmer → buyer trade, grading, instant payments and traceability.",
+                feature_ai: "Voice AI Assistant", feature_ai_desc: "Ask about price forecasts, weather, diseases & govt schemes in your language.",
+                feature_learning: "Learning Hub", feature_learning_desc: "Short videos and practical guides for modern farming and government schemes.",
+                feature_community: "Community", feature_community_desc: "Chat groups, expert sessions and farmer-to-farmer local discussions.",
+                app_title: "App Preview", app_desc: "Simple interface, voice-first, big buttons and easy navigation.", app_point1: "Tap to ask in your language", app_point2: "Live mandi price updates", app_point3: "Community and expert help",
+                app_mock_price: "Paddy ₹1820/qtl (▲60)", app_mock_ai: "AI crop diagnosis",
+                impact_title: "Impact & Metrics", impact_1: "30–40%", impact_1_desc: "Higher farmer income (target)", impact_2: "60–70%", impact_2_desc: "Less middlemen dependency", impact_3: "140M+", impact_3_desc: "Farmer population TAM", impact_4: "₹24B+", impact_4_desc: "Agritech opportunity",
+                stories_title: "Stories from the field", story_1: `"I saved more by selling directly." — Suresh`, story_2: `"AI helped me detect crop disease early." — Anita`, story_3: `"Our FPO uses Agrivolution for bookings." — Bhaskar`,
+                join_title: "Join the Agrivolution Movement", join_desc: "Whether you're a farmer, FPO, buyer or partner — come help us build the future of Indian agriculture.",
+                join_farmer: "I am a Farmer", join_buyer: "I am a Buyer / Partner", join_contact_label: "Contact:", join_contact_details: "hello@agrivolution.in", footer_text: "Agrivolution — Building the future of Indian farming.",
+                login_title: "Login to Agrivolution", login_name_label: "Name or Mobile Number", login_role_label: "I am a", login_msg_label: "Message (optional)", login_farmer: "Farmer", login_fpo: "FPO Representative", login_buyer: "Buyer / Partner", login_submit: "Submit",
+            },
+            hi: { 
+                logo_text: "AGRIVOLUTION", nav_home: "होम", nav_about: "परिचय", nav_problems: "समस्याएँ", nav_features: "विशेषताएँ", nav_app: "ऐप", nav_impact: "प्रभाव", nav_join: "जुड़ें", nav_lang: "भाषा", nav_login: "लॉगिन",
+                hero_badge: "किसानों और नई पीढ़ी के लिए", hero_title_main_typed: "हर किसान को सशक्त बनाना", hero_title_line2: "एआई मार्गदर्शन से अधिक उपज", hero_title_line3: "निष्पक्ष बाजार · तेज़ भुगतान", hero_title_accent: "एआई, बाज़ार और प्रशिक्षण के साथ।",
+                hero_sub: "एग्रीवोल्यूशन किसानों को बाज़ार, एआई सहायता, सीखने और समुदाय का एक सरल समाधान प्रदान करता है।",
+                hero_cta_farmer: "मैं किसान हूँ", hero_cta_features: "विशेषताएँ देखें", hero_link_demo: "ऐप डेमो देखें", hero_link_pdf: "पीडीएफ डाउनलोड", mock_ai_box: "कीमत, मौसम, रोग — एआई से पूछें", mock_voice: "वॉइस एआई", mock_sell: "बेचें",
+                about_title: "एग्रीवोल्यूशन क्या है?", about_desc: "एग्रीवोल्यूशन किसानों के लिए बाज़ार, वॉइस एआई, सीखने और समुदाय को एक जगह जोड़ता है।",
+                about_mission: "मिशन", about_mission_desc: "किसानों को सही दाम, पारदर्शिता, त्वरित भुगतान और विश्वसनीय जानकारी देना।", about_vision: "विजन", about_vision_desc: "ग्रामीण आय बढ़ाना और तकनीक आधारित टिकाऊ खेती को बढ़ावा देना।",
+                problems_title: "वास्तविक समस्याएँ", problems_farmer: "किसानों के लिए", problem_f1: "बिचौलिए 30–40% मूल्य ले जाते हैं", problem_f2: "पारदर्शी कीमतें नहीं मिलतीं", problem_f3: "उन्नत खेती की शिक्षा की कमी", problem_f4: "कोई विश्वसनीय डिजिटल सहायता नहीं",
+                problems_buyer: "खरीदारों के लिए", problem_b1: "गुणवत्ता अस्थिर", problem_b2: "उत्पत्ति जाँच संभव नहीं", problem_b3: "स्रोत बिखरे हुए", problem_b4: "सप्लाई सुनिश्चित नहीं",
+                features_title: "मुख्य विशेषताएँ", features_sub: "सीखें · व्यापार करें · एआई से पूछें · जुड़ें",
+                feature_market: "स्मार्ट मार्केटप्लेस", feature_market_desc: "सीधे किसान → खरीदार व्यापार और तुरंत भुगतान।",
+                feature_ai: "वॉइस एआई", feature_ai_desc: "कीमत, मौसम, रोग और सरकारी योजनाओं पर स्थानीय भाषा में जानकारी।",
+                feature_learning: "लर्निंग हब", feature_learning_desc: "आसान वीडियो और आधुनिक खेती के मार्गदर्शन।",
+                feature_community: "समुदाय", feature_community_desc: "फसल समूह, विशेषज्ञ सत्र और किसान–से–किसान सहायता।",
+                app_title: "ऐप पूर्वावलोकन", app_desc: "सरल इंटरफ़ेस, वॉइस–फर्स्ट और आसान नेविगेशन।", app_point1: "अपनी भाषा में पूछें", app_point2: "लाइव मंडी भाव", app_point3: "समुदाय और विशेषज्ञ सहायता",
+                app_mock_price: "धान ₹1820/क्विंटल (▲60)", app_mock_ai: "एआई फसल निदान",
+                impact_title: "प्रभाव और आँकड़े", impact_1: "30–40%", impact_1_desc: "उच्च किसान आय (लक्ष्य)", impact_2: "60–70%", impact_2_desc: "बिचौलिया निर्भरता में कमी", impact_3: "140M+", impact_3_desc: "भारत के किसान", impact_4: "₹24B+", impact_4_desc: "एग्रीटेक अवसर",
+                stories_title: "मैदान से कहानियाँ", story_1: `"सीधे बेचकर मुझे अधिक लाभ मिला।" — सुरेश`, story_2: `"एआई ने बीमारी जल्दी बता दी — फसल बच गई।" — अनीता`, story_3: `"हमारा एफपीओ पूरी बुकिंग ऐप से करता है।" — भास्कर`,
+                join_title: "एग्रीवोल्यूशन से जुड़ें", join_desc: "किसान, एफपीओ, खरीदार या सहयोगी — सभी का स्वागत है।",
+                join_farmer: "मैं किसान हूँ", join_buyer: "मैं खरीदार/सहयोगी हूँ", join_contact_label: "संपर्क:", join_contact_details: "hello@agrivolution.in", footer_text: "एग्रीवोल्यूशन — भारतीय खेती का भविष्य।",
+                login_title: "एग्रीवोल्यूशन लॉगिन", login_name_label: "नाम या मोबाइल नंबर", login_role_label: "मैं हूँ", login_msg_label: "संदेश (वैकल्पिक)", login_farmer: "किसान", login_fpo: "एफपीओ प्रतिनिधि", login_buyer: "खरीदार / सहयोगी", login_submit: "जमा करें",
+            },
+            od: { 
+                logo_text: "AGRIVOLUTION", nav_home: "ମୁଖ୍ୟ", nav_about: "ପରିଚୟ", nav_problems: "ସମସ୍ୟା", nav_features: "ବିଶେଷତା", nav_app: "ଅ୍ୟାପ୍", nav_impact: "ପ୍ରଭାବ", nav_join: "ଯୋଗଦିଅନ୍ତୁ", nav_lang: "ଭାଷା", nav_login: "ଲଗିନ୍",
+                hero_badge: "ଚାଷୀ ଏବଂ ନୂଆ ପିଢି ପାଇଁ", hero_title_main_typed: "ସବୁ ଚାଷୀଙ୍କୁ ସଶକ୍ତ କରିବା", hero_title_line2: "ଏଆଇ ସହାୟତାରେ ଅଧିକ ଫସଲ", hero_title_line3: "ସଠିକ ବଜାର · ଶୀଘ୍ର ପେମେଣ୍ଟ", hero_title_accent: "ଏଆଇ, ବଜାର ଓ ପ୍ରଶିକ୍ଷଣ ସହିତ।",
+                hero_sub: "ଏଗ୍ରିଭୋଲୁସନ୍ ହେଉଛି ଏକ ସହଜ ପ୍ଲାଟଫର୍ମ — ବଜାର, ଏଆଇ ସହାୟତା, ଶିଖ୍ୟା ଓ ସମୁଦାୟକୁ ଏକାସାଥେ ଦେଉଛି।",
+                hero_cta_farmer: "ମୁଁ ଚାଷୀ", hero_cta_features: "ବିଶେଷତା ଦେଖନ୍ତୁ", hero_link_demo: "ଅ୍ୟାପ୍ ଡେମୋ", hero_link_pdf: "PDF ଡାଉନଲୋଡ୍", mock_ai_box: "ମୂଲ୍ୟ, ପାଗ, ରୋଗ — ଏଆଇକୁ ପଚାରନ୍ତୁ", mock_voice: "ଭୋଇସ୍ ଏଆଇ", mock_sell: "ବିକ୍ରି",
+                about_title: "ଏଗ୍ରିଭୋଲୁସନ୍ କ'ଣ?", about_desc: "ଏଗ୍ରିଭୋଲୁସନ୍ ଚାଷୀଙ୍କ ପାଇଁ ବଜାର, ଏଆଇ, ଶିକ୍ଷା ଓ ସମୁଦାୟକୁ ଏକେଜଗାରେ ଆଣିଛି।",
+                about_mission: "ଲକ୍ଷ୍ୟ", about_mission_desc: "ଚାଷୀଙ୍କୁ ସଠିକ ମୂଲ୍ୟ, ପାରଦର୍ଶିତା, ତୁରନ୍ତ ପେମେଣ୍ଟ ଓ ସଠିକ ତଥ୍ୟ ଦେବା।", about_vision: "ଦୃଷ୍ଟିକୋଣ", about_vision_desc: "ଗ୍ରାମୀଣ ଆୟ ବୃଦ୍ଧି କରିବା ଓ ଟିକାଉ କୃଷିକୁ ପ୍ରୋତ୍ସାହନ।",
+                problems_title: "ଯଥାର୍ଥ ସମସ୍ୟା", problems_farmer: "ଚାଷୀଙ୍କ ପାଇଁ", problem_f1: "ଦଳାଳମାନେ 30–40% ମୂଲ୍ୟ ନେଇଯାନ୍ତି", problem_f2: "ସଠିକ ମୂଲ୍ୟ ସୂଚନା ନାହିଁ", problem_f3: "ଆଧୁନିକ ଚାଷ ସିଖଣା ଅଭାବ", problem_f4: "କୌଣସି ବିଶ୍ୱସନୀୟ ଡିଜିଟାଲ ସହାୟତା ନାହିଁ",
+                problems_buyer: "ଖରିଦ୍ଦାରଙ୍କ ପାଇଁ", problem_b1: "ଫସଲର ଗୁରୁତ୍ୱ ଏକରୂପ ନୁହେଁ", problem_b2: "ଉତ୍ପତ୍ତି ସନ୍ଦେହ", problem_b3: "ସୋର୍ସିଂ ବିଖଣ୍ଡ", problem_b4: "ସପ୍ଲାଇ ନିଶ୍ଚିତ ନୁହେଁ",
+                features_title: "ମୁଖ୍ୟ ବିଶେଷତା", features_sub: "ଶିଖନ୍ତୁ · ବେପାର କରନ୍ତୁ · ଏଆଇକୁ ପଚାରନ୍ତୁ · ଯୋଗଦିଅନ୍ତୁ",
+                feature_market: "ସ୍ମାର୍ଟ ବଜାର", feature_market_desc: "ଚାଷୀ → ଖରିଦ୍ଦାର ସିଧାସଳଖ ବେପାର ଓ ତୁରନ୍ତ ପେମେଣ୍ଟ।",
+                feature_ai: "ଭୋଇସ୍ ଏଆଇ ସହାୟତା", feature_ai_desc: "ମୂଲ୍ୟ, ପାଗ, ରୋଗ ଓ ଯୋଜନା ବିଷୟରେ ଓଡ଼ିଆରେ ସହାୟତା।",
+                feature_learning: "ଶିକ୍ଷା ହବ୍", feature_learning_desc: "ସହଜ ଭିଡ଼ିଓ ଓ ଆଧୁନିକ ଚାଷ ଶିଖଣା।",
+                feature_community: "ସମୁଦାୟ", feature_community_desc: "ଫସଲ ଗ୍ରୁପ୍, ନିପୁଣ ଆଲୋଚନା ଓ ଚାଷୀ–ଚାଷୀ ସହଯୋଗ।",
+                app_title: "ଅ୍ୟାପ୍ ଡେମୋ", app_desc: "ସହଜ UI, ଭୋଇସ୍–ପ୍ରଥମ ଓ ବଡ଼ ବଟନ।", app_point1: "ନିଜ ଭାଷାରେ ପଚାରନ୍ତୁ", app_point2: "ଲାଇଭ୍ ମଣ୍ଡି ମୂଲ୍ୟ", app_point3: "ସମୁଦାୟ ଓ ନିପୁଣ ସହାୟତା",
+                app_mock_price: "ଧାନ ₹1820/କ୍ୱିଣ୍ଟାଲ୍ (▲60)", app_mock_ai: "ଏଆଇ ଫସଲ ନିର୍ଣ୍ଣୟ",
+                impact_title: "ପ୍ରଭାବ ଓ ତଥ୍ୟ", impact_1: "30–40%", impact_1_desc: "ଅଧିକ ଚାଷୀ ଆୟ", impact_2: "60–70%", impact_2_desc: "ଦଳାଳ ନିର୍ଭରତା କମିବ", impact_3: "140M+", impact_3_desc: "ଭାରତର ଚାଷୀ", impact_4: "₹24B+", impact_4_desc: "ଏଗ୍ରିଟେକ ଅବସର",
+                stories_title: "କ୍ଷେତ୍ରରୁ କଥା", story_1: `"ସିଧା ବେଚି ଅଧିକ ଲାଭ ହେଲା।" — ସୁରେଶ`, story_2: `"ଏଆଇ ରୋଗ ପୂର୍ବରୁ ଖୋଜିଦେଲା — ଫସଲ ବଞ୍ଚିଗଲା।" — ଅନିତା`, story_3: `"ଆମ ଏଫପିଓ ଏହି ଆପ୍ ବ୍ୟବହାର କରୁଛି।" — ଭାସ୍କର`,
+                join_title: "ଏଗ୍ରିଭୋଲୁସନ୍ ସହିତ ଯୋଗଦିଅନ୍ତୁ", join_desc: "ଚାଷୀ, ଏଫପିଓ, ଖରିଦ୍ଦାର କିମ୍ବା ସହଯୋଗୀ — ସମସ୍ତଙ୍କୁ ସ୍ୱାଗତ।",
+                join_farmer: "ମୁଁ ଚାଷୀ", join_buyer: "ମୁଁ ଖରିଦ୍ଦାର / ସହଯୋଗୀ", join_contact_label: "ଯୋଗାଯୋଗ:", join_contact_details: "hello@agrivolution.in", footer_text: "ଏଗ୍ରିଭୋଲୁସନ୍ — ଭାରତୀୟ କୃଷିର ଭବିଷ୍ୟତ।",
+                login_title: "ଏଗ୍ରିଭୋଲୁସନ୍ ଲଗିନ୍", login_name_label: "ନାମ କିମ୍ବା ମୋବାଇଲ୍ ନମ୍ବର", login_role_label: "ମୁଁ", login_msg_label: "ବାର୍ତ୍ତା (ଇଚ୍ଛାକୃତ)", login_farmer: "ଚାଷୀ", login_fpo: "ଏଫପିଓ ପ୍ରତିନିଧି", login_buyer: "ଖରିଦ୍ଦାର / ସହଯୋଗୀ", login_submit: "ଦାଖଲ କରନ୍ତୁ",
+            }
+        };
+
+        /* 2. Script Logic */
+        document.addEventListener('DOMContentLoaded', () => {
+            const $ = (s, c = document) => c.querySelector(s);
+            const $$ = (s, c = document) => Array.from((c || document).querySelectorAll(s));
+            const navLinks = $('#nav-links');
+            const langDropdown = $('#langDropdown');
+            const typeEl = $('#typeLine');
+            const savedLang = localStorage.getItem('agriv_lang') || 'en';
+            let currentLang = savedLang;
+            let TYPE_TXTS = [];
+
+            /* --- Language Application --- */
+            function applyLanguage(lang = 'en') {
+                currentLang = lang;
+                const t = translations[lang] || translations['en'];
+                const els = $$('[data-key]');
+                
+                els.forEach(el => {
+                    const key = el.getAttribute('data-key');
+                    let txt = t[key] || translations['en'][key] || el.textContent || '';
+
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = txt;
+                    } else if (el.tagName === 'OPTION') {
+                        el.textContent = txt; 
+                    } else {
+                        el.textContent = txt;
+                    }
+                });
+
+                TYPE_TXTS = [t.hero_title_main_typed, t.hero_title_line2, t.hero_title_line3].filter(Boolean);
+                localStorage.setItem('agriv_lang', lang);
+                $$('#langMenu li').forEach(li => {
+                    li.style.fontWeight = li.getAttribute('data-lang') === lang ? '700' : '400';
+                });
+            }
+
+            /* --- Typewriter Effect --- */
+            let ti = 0, ci = 0, deleting = false;
+            function typingLoop() {
+                if (!typeEl || TYPE_TXTS.length === 0) return;
+                const w = TYPE_TXTS[ti];
+                
+                if (!deleting) {
+                    ci++;
+                    if (ci >= w.length) { deleting = true; setTimeout(typingLoop, 1200); return; }
+                } else {
+                    ci--;
+                    if (ci <= 0) { deleting = false; ti = (ti + 1) % TYPE_TXTS.length; }
+                }
+                typeEl.textContent = w.substring(0, ci);
+                setTimeout(typingLoop, deleting ? 30 : 70);
+            }
+
+            applyLanguage(savedLang);
+            setTimeout(typingLoop, 500);
+
+            // Footer year
+            $('#year').textContent = new Date().getFullYear();
+
+            // Dark Mode
+            const darkToggle = $('#darkToggle');
+            const isDark = localStorage.getItem('agriv_dark') === '1';
+            const setDark = (on) => {
+                document.body.classList.toggle('dark', on);
+                darkToggle.textContent = on ? '☀️' : '🌙';
+                localStorage.setItem('agriv_dark', on ? '1' : '0');
+            };
+            setDark(isDark);
+            darkToggle.addEventListener('click', () => setDark(!document.body.classList.contains('dark')));
+
+            // Modal
+            const loginModal = $('#loginModal');
+            $('#loginBtn').addEventListener('click', () => { loginModal.style.display = 'flex'; document.body.style.overflow = 'hidden'; });
+            const closeModal = () => { loginModal.style.display = 'none'; document.body.style.overflow = ''; };
+            $('#modalClose').addEventListener('click', closeModal);
+            loginModal.addEventListener('click', (ev) => { if (ev.target === loginModal) closeModal(); });
+            $('#loginForm').addEventListener('submit', (ev) => {
+                ev.preventDefault();
+                alert(`Thanks ${$('#user').value || 'Guest'}! Role: ${$('#role').value}. (Demo)`);
+                closeModal();
+                $('#loginForm').reset();
+            });
+
+            // Language Dropdown & Mobile Nav
+            $('#langBtn').addEventListener('click', (ev) => { ev.stopPropagation(); langDropdown.classList.toggle('open'); });
+            document.addEventListener('click', (ev) => { 
+                if (langDropdown.classList.contains('open') && !langDropdown.contains(ev.target)) {
+                    langDropdown.classList.remove('open');
+                }
+            });
+            $$('#langMenu li').forEach(li => {
+                li.addEventListener('click', (ev) => {
+                    applyLanguage(li.getAttribute('data-lang'));
+                    langDropdown.classList.remove('open');
+                });
+            });
+
+            $('#hamburger').addEventListener('click', () => { 
+                navLinks.classList.toggle('open'); 
+                if (langDropdown.classList.contains('open')) langDropdown.classList.remove('open');
+            });
+            $$('#nav-links a[href^="#"]').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 900) {
+                        navLinks.classList.remove('open');
+                    }
+                });
+            });
+
+            // Scroll Reveal
+            const revealEls = $$('.card, .feature, .story, .metric, .reveal');
+            if ('IntersectionObserver' in window && revealEls.length) {
+                const io = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                revealEls.forEach(el => io.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('visible'));
+            }
+            
+            /* --- ARNAK AI CHATBOT LOGIC (NEW) --- */
+            
+            const chatToggle = $('#chatbot-toggle');
+            const chatWindow = $('#chatbot-window');
+            const chatClose = $('#chatbot-close');
+            const chatMessages = $('#chat-messages');
+            const chatInput = $('#chat-input-field');
+            const chatSendBtn = $('#chat-send-btn');
+            
+            let chatHistory = [];
+            let isThinking = false;
+
+            // API Configuration
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const SYSTEM_INSTRUCTION = "You are ARNAK AI, a world-class, helpful Agritech and Farming expert. Your purpose is to answer all farming-related questions, provide insights into Agritech, and offer practical advice to farmers. Be friendly, accurate, and concise. Your response language should match the language of the user's query.";
+
+            // Utility function to scroll to bottom
+            const scrollToBottom = () => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            };
+
+            // Renders a message bubble
+            const renderMessage = (role, text, sources = []) => {
+                const bubbleClass = role === 'user' ? 'user-message' : 'ai-message';
+                const avatar = role === 'user' ? 'YOU' : 'AI';
+                
+                const bubble = document.createElement('div');
+                bubble.className = `message-bubble ${bubbleClass}`;
+                
+                const avatarDiv = document.createElement('div');
+                avatarDiv.className = 'message-avatar';
+                avatarDiv.textContent = avatar;
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.innerHTML = role === 'ai' ? marked(text) : text; // Use marked for Markdown parsing
+
+                if (sources.length > 0) {
+                    const citationsDiv = document.createElement('div');
+                    citationsDiv.className = 'citation';
+                    citationsDiv.innerHTML = 'Sources: ' + sources.map(s => 
+                        `<a href="${s.uri}" target="_blank" title="${s.title}">${new URL(s.uri).hostname}</a>`
+                    ).join(', ');
+                    contentDiv.appendChild(citationsDiv);
+                }
+
+                if (role === 'ai') {
+                    bubble.appendChild(avatarDiv);
+                    bubble.appendChild(contentDiv);
+                } else {
+                    bubble.appendChild(contentDiv);
+                    bubble.appendChild(avatarDiv);
+                }
+                
+                chatMessages.appendChild(bubble);
+                scrollToBottom();
+            };
+            
+            // Displays the AI's typing indicator
+            const showLoadingIndicator = () => {
+                const loadingBubble = document.createElement('div');
+                loadingBubble.className = 'message-bubble ai-message';
+                loadingBubble.id = 'loading-indicator';
+                
+                const avatarDiv = document.createElement('div');
+                avatarDiv.className = 'message-avatar';
+                avatarDiv.textContent = 'AI';
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+
+                loadingBubble.appendChild(avatarDiv);
+                loadingBubble.appendChild(contentDiv);
+                chatMessages.appendChild(loadingBubble);
+                scrollToBottom();
+            };
+
+            // Fetches response from Gemini API with backoff
+            const fetchGeminiResponse = async (query) => {
+                if (isThinking) return;
+                isThinking = true;
+                showLoadingIndicator();
+
+                chatHistory.push({ role: "user", parts: [{ text: query }] });
+
+                const payload = {
+                    contents: chatHistory,
+                    tools: [{ "google_search": {} }],
+                    systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+                };
+
+                const MAX_RETRIES = 5;
+                for (let i = 0; i < MAX_RETRIES; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+
+                        // Remove loading indicator
+                        const loader = $('#loading-indicator');
+                        if (loader) loader.remove();
+
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            const text = candidate.content.parts[0].text;
+                            
+                            let sources = [];
+                            const groundingMetadata = candidate.groundingMetadata;
+                            if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                                sources = groundingMetadata.groundingAttributions
+                                    .map(attribution => ({
+                                        uri: attribution.web?.uri,
+                                        title: attribution.web?.title,
+                                    }))
+                                    .filter(source => source.uri && source.title);
+                            }
+
+                            // Update history with the full response and render it
+                            chatHistory.push({ role: "model", parts: [{ text: text }] });
+                            renderMessage('ai', text, sources);
+                            isThinking = false;
+                            return;
+                        } else {
+                            renderMessage('ai', "I apologize, I received an unexpected response. Please try rephrasing your question.", []);
+                            isThinking = false;
+                            return;
+                        }
+
+                    } catch (error) {
+                        if (i === MAX_RETRIES - 1) {
+                            const loader = $('#loading-indicator');
+                            if (loader) loader.remove();
+                            renderMessage('ai', "I'm sorry, I'm currently unable to connect to the knowledge base. Please try again later.", []);
+                            isThinking = false;
+                            console.error("Gemini API Error after retries:", error);
+                            return;
+                        }
+                        // Exponential backoff
+                        const delay = Math.pow(2, i) * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+            };
+            
+            // Handles user input
+            const handleUserInput = () => {
+                const query = chatInput.value.trim();
+                if (query === '' || isThinking) return;
+
+                // Clear input
+                chatInput.value = '';
+                
+                // Render user message
+                renderMessage('user', query);
+
+                // Call AI
+                fetchGeminiResponse(query);
+            };
+
+            // Event listeners for chat
+            chatToggle.addEventListener('click', () => {
+                chatWindow.classList.toggle('open');
+                if (chatWindow.classList.contains('open')) {
+                    chatInput.focus();
+                    scrollToBottom();
+                }
+            });
+            chatClose.addEventListener('click', () => {
+                chatWindow.classList.remove('open');
+            });
+            chatSendBtn.addEventListener('click', handleUserInput);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleUserInput();
+                }
+            });
+            
+            // --- External Dependency for Markdown (marked.js) ---
+            // Small implementation of a markdown parser for chat bubbles
+            function marked(text) {
+                // Bold/Italics
+                text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
+                text = text.replace(/__(.*?)__/g, '<u>$1</u>');
+
+                // Headings
+                text = text.replace(/^### (.*$)/g, '<h4>$1</h4>');
+                text = text.replace(/^## (.*$)/g, '<h3>$1</h3>');
+                text = text.replace(/^# (.*$)/g, '<h2>$1</h2>');
+
+                // Newlines to paragraphs
+                text = text.replace(/\n\s*\n/g, '</p><p>');
+                text = `<p>${text}</p>`;
+                
+                // Simple list items
+                text = text.replace(/\* (.*?)/g, '<li>$1</li>');
+                if (text.includes('<li>')) {
+                    text = text.replace(/<p>(.*?)<\/p>/g, function(match, content) {
+                        if (content.includes('<li>')) {
+                            return `<ul>${content}</ul>`;
+                        }
+                        return match;
+                    });
+                }
+                
+                return text;
+            }
+        });
+    </script>
+</body>
+</html>
